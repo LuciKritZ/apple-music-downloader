@@ -2,7 +2,7 @@
 
 [English](./README.md) | [简体中文](./README-CN.md)
 
-> **原脚本由 Sorrow 编写。** 本仓库已作修改，包含一些修复和改进。
+> **注意：** 本项目构建在 [zhaarey/apple-music-downloader](https://github.com/zhaarey/apple-music-downloader) 分支仓库的原创作者和维护者的出色工作之上。
 
 ---
 
@@ -11,7 +11,13 @@
 **必须首先安装：**
 
 - **[MP4Box](https://gpac.io/downloads/gpac-nightly-builds/)** - 确保已正确添加到环境变量
-- **[wrapper](https://github.com/WorldObservationLog/wrapper)** - 解密程序必须在使用前运行
+- **[am-wrapper](https://github.com/LuciKritZ/am-wrapper)** - 解密服务必须在使用前运行。
+  ```bash
+  git clone https://github.com/LuciKritZ/am-wrapper.git
+  cd am-wrapper
+  go build -o am-wrapper main.go
+  ./am-wrapper
+  ```
 
 **可选（用于 MV 下载）：**
 
@@ -38,15 +44,15 @@
 
 ## 🎵 支持的音频格式
 
-| 格式 | 描述 | 需要订阅 |
-|--------|-------------|----------------------|
-| `alac` | audio-alac-stereo | ✅ |
-| `ec3` | audio-atmos / audio-ec3 | ✅ |
-| `aac` | audio-stereo | ✅ |
-| `aac-lc` | audio-stereo | ✅ |
-| `aac-binaural` | audio-stereo-binaural | ✅ |
-| `aac-downmix` | audio-stereo-downmix | ✅ |
-| `MV` | 音乐视频 | ✅ |
+| 格式           | 描述                    | 需要订阅 |
+| -------------- | ----------------------- | -------- |
+| `alac`         | audio-alac-stereo       | ✅       |
+| `ec3`          | audio-atmos / audio-ec3 | ✅       |
+| `aac`          | audio-stereo            | ✅       |
+| `aac-lc`       | audio-stereo            | ✅       |
+| `aac-binaural` | audio-stereo-binaural   | ✅       |
+| `aac-downmix`  | audio-stereo-downmix    | ✅       |
+| `MV`           | 音乐视频                | ✅       |
 
 > **注意：** 对于 `aac-lc`、`MV` 和 `歌词`，必须提供有效订阅的 `media-user-token`。
 
@@ -54,60 +60,18 @@
 
 ## 🚀 使用方法
 
-### 使用 Docker 运行
-
-1. 确保 [wrapper](https://github.com/WorldObservationLog/wrapper) 解密程序正在运行
-
-2. 启动下载器：
-
-```bash
-# 显示帮助
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --help
-
-# 下载专辑
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader https://music.apple.com/ru/album/children-of-forever/1443732441
-
-# 下载单曲
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --song https://music.apple.com/ru/album/bass-folk-song/1443732441?i=1443732453
-
-# 交互式选择
-docker run -it --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --select https://music.apple.com/ru/album/children-of-forever/1443732441
-
-# 下载播放列表
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader https://music.apple.com/us/playlist/taylor-swift-essentials/pl.3950454ced8c45a3b0cc693c2a7db97b
-
-# 杜比全景声
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --atmos https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
-
-# AAC 格式
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --aac https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
-
-# 调试/查看音质
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --debug https://music.apple.com/ru/album/miles-smiles/209407331
-```
-
-**自定义配置：**
-
-挂载自己的 `config.yaml`：
-
-```bash
-docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config.yaml ghcr.io/zhaarey/apple-music-downloader [参数]
-```
-
-> **注意：** 运行前请确保当前目录下存在 `config.yaml` 文件。如果不存在，Docker 会创建一个空目录而非文件，导致容器启动失败。
-
----
-
 ### 本地运行 (Go)
 
-1. 确保 [wrapper](https://github.com/WorldObservationLog/wrapper) 解密程序正在运行
+1. 确保 [wrapper](https://github.com/LuciKritZ/am-wrapper) 解密程序正在运行
 
 2. **下载专辑：**
+
    ```bash
    go run main.go https://music.apple.com/us/album/whenever-you-need-somebody-2022-remaster/1624945511
    ```
 
 3. **下载单曲：**
+
    ```bash
    go run main.go --song https://music.apple.com/us/album/never-gonna-give-you-up-2022-remaster/1624945511?i=1624945512
    # 或
@@ -115,12 +79,15 @@ docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config
    ```
 
 4. **交互式选择：**
+
    ```bash
    go run main.go --select https://music.apple.com/us/album/whenever-you-need-somebody-2022-remaster/1624945511
    ```
+
    输入以空格分隔的曲目编号。
 
 5. **下载播放列表：**
+
    ```bash
    go run main.go https://music.apple.com/us/playlist/taylor-swift-essentials/pl.3950454ced8c45a3b0cc693c2a7db97b
    # 或
@@ -128,19 +95,28 @@ docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config
    ```
 
 6. **杜比全景声：**
+
    ```bash
    go run main.go --atmos https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
    ```
 
 7. **AAC 格式：**
+
    ```bash
    go run main.go --aac https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
    ```
 
 8. **查看音质信息：**
+
    ```bash
    go run main.go --debug https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
    ```
+
+9. **生成 M3U8 播放列表：**
+   ```bash
+   go run main.go --save-m3u8-playlist https://music.apple.com/us/playlist/taylor-swift-essentials/pl.3950454ced8c45a3b0cc693c2a7db97b
+   ```
+   > **注意：** 您也可以在 `config.yaml` 中设置 `create-m3u8-file: true` 和 `playlists-save-folder` 来自动为所有播放列表生成 `.m3u8` 文件。
 
 📖 [中文教程 - 详见方法三](https://telegra.ph/Apple-Music-Alac%E9%AB%98%E8%A7%A3%E6%9E%90%E5%BA%A6%E6%97%A0%E6%8D%9F%E9%9F%B3%E4%B9%90%E4%B8%8B%E8%BD%BD%E6%95%99%E7%A8%8B-04-02-2)
 
@@ -175,8 +151,9 @@ docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config
 
 ---
 
-## 👏 特别感谢
+## 👏 特别鸣谢
 
-- **chocomint** - 构建了 `agent-arm64.js`
+- **[zhaarey](https://github.com/zhaarey)** - 提供 [最初的 apple-music-downloader 项目](https://github.com/zhaarey/apple-music-downloader)
+- **chocomint** - 编写 `agent-arm64.js`
 
 ---
