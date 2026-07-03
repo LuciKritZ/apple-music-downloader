@@ -68,7 +68,15 @@ type AddedTrack struct {
 }
 
 func loadConfig() error {
-	data, err := os.ReadFile("config.yaml")
+	configPath := "config.yaml"
+	if homeDir, err := os.UserHomeDir(); err == nil {
+		globalConfig := filepath.Join(homeDir, ".config", "amdl", "config.yaml")
+		if _, err := os.Stat(globalConfig); err == nil {
+			configPath = globalConfig
+		}
+	}
+
+	data, err := os.ReadFile(configPath)
 	if err != nil {
 		return err
 	}
