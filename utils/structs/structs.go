@@ -21,6 +21,8 @@ type ConfigSet struct {
 	AtmosSaveFolder            string `yaml:"atmos-save-folder"`
 	AacSaveFolder              string `yaml:"aac-save-folder"`
 	MVSaveFolder               string `yaml:"mv-save-folder"`
+	PlaylistsSaveFolder        string `yaml:"playlists-save-folder"`
+	CreateM3u8File             bool   `yaml:"create-m3u8-file"`
 	AlbumFolderFormat          string `yaml:"album-folder-format"`
 	PlaylistFolderFormat       string `yaml:"playlist-folder-format"`
 	ArtistFolderFormat         string `yaml:"artist-folder-format"`

@@ -1279,10 +1279,15 @@ func ripStation(albumId string, token string, storefront string, mediaUserToken 
 		}
 	}
 	if len(AddedTracks) > startIdx {
-		if err := writeM3UPlaylist(playlistFolderPath, playlistFolder, AddedTracks[startIdx:]); err != nil {
+		name := playlistFolder
+		if name == "" {
+			name = meta.Data[0].Attributes.Name
+		}
+		if err := writeM3UPlaylist(playlistFolderPath, name, AddedTracks[startIdx:], false); err != nil {
 			fmt.Printf("Failed to write M3U8 playlist: %v\n", err)
 		}
 	}
+	_ = os.Remove(covPath)
 	return nil
 }
 
@@ -1533,10 +1538,12 @@ func ripAlbum(albumId string, token string, storefront string, mediaUserToken st
 			for i := range album.Tracks {
 				if urlArg_i == album.Tracks[i].ID {
 					ripTrack(&album.Tracks[i], token, mediaUserToken)
+					_ = os.Remove(covPath)
 					return nil
 				}
 			}
 		}
+		_ = os.Remove(covPath)
 		return nil
 	}
 	var selected []int
@@ -1558,10 +1565,15 @@ func ripAlbum(albumId string, token string, storefront string, mediaUserToken st
 		}
 	}
 	if len(AddedTracks) > startIdx {
-		if err := writeM3UPlaylist(albumFolderPath, albumFolderName, AddedTracks[startIdx:]); err != nil {
+		name := albumFolderName
+		if name == "" {
+			name = meta.Data[0].Attributes.Name
+		}
+		if err := writeM3UPlaylist(albumFolderPath, name, AddedTracks[startIdx:], false); err != nil {
 			fmt.Printf("Failed to write M3U8 playlist: %v\n", err)
 		}
 	}
+	_ = os.Remove(covPath)
 	return nil
 
 }
@@ -1805,18 +1817,32 @@ func ripPlaylist(playlistId string, token string, storefront string, mediaUserTo
 		}
 	}
 	if len(AddedTracks) > startIdx {
-		if err := writeM3UPlaylist(playlistFolderPath, playlistFolder, AddedTracks[startIdx:]); err != nil {
+		name := playlistFolder
+		if name == "" {
+			name = meta.Data[0].Attributes.Name
+		}
+		if err := writeM3UPlaylist(playlistFolderPath, name, AddedTracks[startIdx:], true); err != nil {
 			fmt.Printf("Failed to write M3U8 playlist: %v\n", err)
 		}
 	}
+	_ = os.Remove(covPath)
 	return nil
 }
 
-func writeM3UPlaylist(folderPath string, name string, tracks []AddedTrack) error {
-	if save_m3u8_playlist == false {
-		return nil
+func writeM3UPlaylist(folderPath string, name string, tracks []AddedTrack, isPlaylistType bool) error {
+	if !save_m3u8_playlist {
+		if !isPlaylistType || !Config.CreateM3u8File {
+			return nil
+		}
 	}
-	m3uPath := filepath.Join(folderPath, forbiddenNames.ReplaceAllString(name, "_")+".m3u8")
+	playlistDir := Config.PlaylistsSaveFolder
+	if playlistDir == "" {
+		playlistDir = filepath.Join(folderPath, "playlists")
+	}
+	if err := os.MkdirAll(playlistDir, 0755); err != nil {
+		return err
+	}
+	m3uPath := filepath.Join(playlistDir, forbiddenNames.ReplaceAllString(name, "_")+".m3u8")
 	f, err := os.Create(m3uPath)
 	if err != nil {
 		return err
@@ -1825,7 +1851,13 @@ func writeM3UPlaylist(folderPath string, name string, tracks []AddedTrack) error
 	fmt.Fprintln(f, "#EXTM3U")
 	for _, track := range tracks {
 		fmt.Fprintf(f, "#EXTINF:-1,%s - %s\n", track.Artist, track.Song)
-		fmt.Fprintln(f, filepath.Base(track.Path))
+		
+		relPath, err := filepath.Rel(playlistDir, track.Path)
+		if err == nil {
+			fmt.Fprintln(f, relPath)
+		} else {
+			fmt.Fprintln(f, track.Path)
+		}
 	}
 	return nil
 }

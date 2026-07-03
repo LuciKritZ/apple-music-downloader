@@ -2,7 +2,7 @@
 
 [English](./README.md) | [简体中文](./README-CN.md)
 
-> **Original script by Sorrow.** Modified with fixes and improvements.
+> **Note:** This project is built on top of the amazing work by the original creators and maintainers of the [zhaarey/apple-music-downloader](https://github.com/zhaarey/apple-music-downloader) fork repository.
 
 ---
 
@@ -11,7 +11,13 @@
 **Must be installed first:**
 
 - **[MP4Box](https://gpac.io/downloads/gpac-nightly-builds/)** - Ensure it's correctly added to your environment variables
-- **[wrapper](https://github.com/WorldObservationLog/wrapper)** - Decryption program must be running before use
+- **[am-wrapper](https://github.com/LuciKritZ/am-wrapper)** - Decryption service must be running before use.
+  ```bash
+  git clone https://github.com/LuciKritZ/am-wrapper.git
+  cd am-wrapper
+  go build -o am-wrapper main.go
+  ./am-wrapper
+  ```
 
 **Optional (for MV download):**
 
@@ -54,53 +60,9 @@
 
 ## 🚀 Usage
 
-### Running with Docker
-
-1. Ensure the [wrapper](https://github.com/WorldObservationLog/wrapper) decryption program is running
-
-2. Start the downloader:
-
-```bash
-# Show help
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --help
-
-# Download albums
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader https://music.apple.com/ru/album/children-of-forever/1443732441
-
-# Download single song
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --song https://music.apple.com/ru/album/bass-folk-song/1443732441?i=1443732453
-
-# Interactive selection
-docker run -it --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --select https://music.apple.com/ru/album/children-of-forever/1443732441
-
-# Download playlists
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader https://music.apple.com/us/playlist/taylor-swift-essentials/pl.3950454ced8c45a3b0cc693c2a7db97b
-
-# Dolby Atmos
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --atmos https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
-
-# AAC format
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --aac https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
-
-# Debug/View quality
-docker run --network host -v ./downloads:/downloads ghcr.io/zhaarey/apple-music-downloader --debug https://music.apple.com/ru/album/miles-smiles/209407331
-```
-
-**Custom Configuration:**
-
-Mount your own `config.yaml`:
-
-```bash
-docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config.yaml ghcr.io/zhaarey/apple-music-downloader [args]
-```
-
-> **Note:** Ensure `config.yaml` exists in your current directory before running. If it doesn't exist, Docker will create an empty directory instead of a file, causing the container to fail.
-
----
-
 ### Running Locally (Go)
 
-1. Ensure the [wrapper](https://github.com/WorldObservationLog/wrapper) decryption program is running
+1. Ensure the [wrapper](https://github.com/LuciKritZ/am-wrapper) decryption program is running
 
 2. **Download albums:**
    ```bash
@@ -142,6 +104,12 @@ docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config
    go run main.go --debug https://music.apple.com/us/album/1989-taylors-version-deluxe/1713845538
    ```
 
+9. **Save M3U8 Playlists:**
+   ```bash
+   go run main.go --save-m3u8-playlist https://music.apple.com/us/playlist/taylor-swift-essentials/pl.3950454ced8c45a3b0cc693c2a7db97b
+   ```
+   > **Note:** You can auto-generate playlists without the flag by setting `create-m3u8-file: true` and configuring `playlists-save-folder` in your `config.yaml`.
+
 📖 [Chinese Tutorial (Method 3)](https://telegra.ph/Apple-Music-Alac%E9%AB%98%E8%A7%A3%E6%9E%90%E5%BA%A6%E6%97%A0%E6%8D%9F%E9%9F%B3%E4%B9%90%E4%B8%8B%E8%BD%BD%E6%95%99%E7%A8%8B-04-02-2)
 
 ---
@@ -177,6 +145,7 @@ docker run --network host -v ./downloads:/downloads -v ./config.yaml:/app/config
 
 ## 👏 Special Thanks
 
+- **[zhaarey](https://github.com/zhaarey)** - For the [original apple-music-downloader repository](https://github.com/zhaarey/apple-music-downloader)
 - **chocomint** - Created `agent-arm64.js`
 
 ---
