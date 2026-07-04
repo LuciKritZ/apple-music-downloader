@@ -2123,6 +2123,9 @@ func main() {
 				log.Fatalf("Invalid URL: %v", err)
 			}
 			var urlArg_i = parse.Query().Get("i")
+			if urlArg_i != "" {
+				dl_song = true
+			}
 
 			if strings.Contains(urlRaw, "/album/") {
 				fmt.Println("Album")
