@@ -13,10 +13,7 @@
 - **[MP4Box](https://gpac.io/downloads/gpac-nightly-builds/)** - Ensure it's correctly added to your environment variables
 - **[am-wrapper](https://github.com/LuciKritZ/am-wrapper)** - Decryption service must be running before use.
   ```bash
-  git clone https://github.com/LuciKritZ/am-wrapper.git
-  cd am-wrapper
-  go build -o am-wrapper main.go
-  ./am-wrapper
+  curl -fsSL https://raw.githubusercontent.com/LuciKritZ/am-wrapper/main/install.sh | bash
   ```
 
 **Optional (for MV download):**
@@ -55,6 +52,19 @@
 | `MV` | Music Video | ✅ |
 
 > **Note:** For `aac-lc`, `MV`, and `lyrics`, you must provide a valid `media-user-token` from an active subscription.
+
+---
+
+## 📦 Installation (Recommended)
+
+You can automatically install `amdl` and the `am-wrapper` decryption service using the provided setup script. 
+This script will build the downloader, install the binary to your path (`~/.local/bin`), and configure your global settings.
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+Once installed, you can use the `amdl` command directly from any directory instead of using `go run main.go`.
 
 ---
 

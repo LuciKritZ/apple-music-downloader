@@ -13,10 +13,7 @@
 - **[MP4Box](https://gpac.io/downloads/gpac-nightly-builds/)** - 确保已正确添加到环境变量
 - **[am-wrapper](https://github.com/LuciKritZ/am-wrapper)** - 解密服务必须在使用前运行。
   ```bash
-  git clone https://github.com/LuciKritZ/am-wrapper.git
-  cd am-wrapper
-  go build -o am-wrapper main.go
-  ./am-wrapper
+  curl -fsSL https://raw.githubusercontent.com/LuciKritZ/am-wrapper/main/install.sh | bash
   ```
 
 **可选（用于 MV 下载）：**
@@ -55,6 +52,19 @@
 | `MV`           | 音乐视频                | ✅       |
 
 > **注意：** 对于 `aac-lc`、`MV` 和 `歌词`，必须提供有效订阅的 `media-user-token`。
+
+---
+
+## 📦 自动安装 (推荐)
+
+您可以使用提供的安装脚本自动安装 `amdl` 和 `am-wrapper` 解密服务。
+此脚本将编译下载器，将二进制文件安装到您的路径 (`~/.local/bin`)，并配置您的全局设置。
+
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+安装完成后，您可以直接在任何目录中使用 `amdl` 命令，而无需使用 `go run main.go`。
 
 ---
 
